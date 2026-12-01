@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal dashboard for your daily focus, tasks, notes, and quick links.">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Daily Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4m11.2-11.2L19 5"></path>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6" height="6" rx="1"></rect>
+      <rect x="14" y="4" width="6" height="6" rx="1"></rect>
+      <rect x="4" y="14" width="6" height="6" rx="1"></rect>
+      <rect x="14" y="14" width="6" height="6" rx="1"></rect>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+      <path d="m8 12 2.5 2.5L16 9"></path>
+    </symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24">
+      <path d="M15 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9l-5 5Z"></path>
+      <path d="M15 20v-4a1 1 0 0 1 1-1h4M8 9h8m-8 4h4"></path>
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="m10 13 4-4m-6 7-.7.7a3.5 3.5 0 0 1-5-5L7 7a3.5 3.5 0 0 1 5 0m0 10a3.5 3.5 0 0 0 5 0l4.7-4.7a3.5 3.5 0 0 0-5-5L16 8"></path>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"></path>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="5" rx="1"></rect>
+      <path d="M6 9v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9m-8 4h4"></path>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <aside class="sidebar" aria-label="Dashboard sidebar">
+    <a class="brand" href="#today">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg></span>
+      <span>Daily Dashboard</span>
+    </a>
+    <nav class="navigation" aria-label="Dashboard sections">
+      <a href="#today"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>Today</a>
+      <a href="#tasks"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Tasks</a>
+      <a href="#notes"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg>Notes</a>
+      <a href="#links"><svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>Links</a>
+    </nav>
+    <a class="sidebar-backup" href="#backup"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg>Backup</a>
+  </aside>
+
+  <main class="dashboard" id="main" tabindex="-1">
+    <header class="page-header" id="today">
+      <div>
+        <time class="date" id="date-label">Today</time>
+        <h1 id="greeting">Welcome.</h1>
+      </div>
+      <span class="local-badge"><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>Stored in this browser</span>
+    </header>
+
+    <section class="focus-card" aria-labelledby="focus-title">
+      <div class="focus-art" aria-hidden="true"><span></span></div>
+      <div class="focus-content">
+        <h2 id="focus-title"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>Today’s focus</h2>
+        <label class="sr-only" for="focus-input">Today’s focus</label>
+        <input id="focus-input" type="text" maxlength="180" placeholder="What matters most today?" autocomplete="off">
+      </div>
+    </section>
+
+    <div class="card-grid">
+      <section class="card" id="tasks" aria-labelledby="tasks-title">
+        <div class="card-heading">
+          <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+          <h2 id="tasks-title">Tasks</h2>
+          <span class="task-count" id="task-count">0 of 0 complete</span>
+        </div>
+        <progress id="task-progress" value="0" max="100" aria-label="Task completion"></progress>
+        <form class="entry-form" id="task-form">
+          <label class="sr-only" for="task-input">New task</label>
+          <input id="task-input" type="text" maxlength="180" placeholder="Add a task…" autocomplete="off" required>
+          <button class="primary-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>Add</button>
+        </form>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="open" aria-pressed="false">To do</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <p class="empty" id="task-empty">Your tasks will appear here.</p>
+        <ul class="item-list" id="task-list"></ul>
+      </section>
+
+      <section class="card note-card" id="notes" aria-labelledby="notes-title">
+        <div class="card-heading">
+          <span class="card-icon tan"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg></span>
+          <h2 id="notes-title">Scratchpad</h2>
+        </div>
+        <label class="sr-only" for="note-input">Scratchpad notes</label>
+        <textarea id="note-input" rows="6" placeholder="Jot down an idea or a reminder…"></textarea>
+      </section>
+
+      <section class="card" id="links" aria-labelledby="links-title">
+        <div class="card-heading">
+          <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg></span>
+          <h2 id="links-title">Quick links</h2>
+        </div>
+        <form class="entry-form link-form" id="link-form">
+          <label class="sr-only" for="link-label">Link name</label>
+          <input id="link-label" type="text" maxlength="120" placeholder="Name" autocomplete="off" required>
+          <label class="sr-only" for="link-url">Website address</label>
+          <input id="link-url" type="text" inputmode="url" maxlength="2048" placeholder="Website address" autocomplete="off" required>
+          <button class="primary-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>Add</button>
+        </form>
+        <p class="empty" id="link-empty">Save a site you visit often.</p>
+        <ul class="item-list" id="link-list"></ul>
+      </section>
+
+      <section class="card backup-card" id="backup" aria-labelledby="backup-title">
+        <div class="card-heading">
+          <span class="card-icon tan"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span>
+          <h2 id="backup-title">Backup</h2>
+        </div>
+        <p>Save a copy or bring your dashboard to another browser.</p>
+        <div class="backup-actions">
+          <button id="export-button" class="secondary-button" type="button">Export backup</button>
+          <label class="secondary-button import-control" for="import-input">
+            Import backup
+            <input class="sr-only" id="import-input" type="file" accept="application/json,.json">
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="noscript">Enable JavaScript to save and use your dashboard.</p></noscript>
+  </main>
+</body>
+</html>
