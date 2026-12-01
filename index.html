@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A personal dashboard for your daily focus, tasks, notes, and quick links.">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#f7f6fc">
   <title>Daily Dashboard</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -46,19 +46,21 @@
   </svg>
 
   <a class="skip-link" href="#main">Skip to dashboard</a>
-  <aside class="sidebar" aria-label="Dashboard sidebar">
-    <a class="brand" href="#today">
-      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg></span>
-      <span>Daily Dashboard</span>
-    </a>
-    <nav class="navigation" aria-label="Dashboard sections">
-      <a href="#today"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>Today</a>
-      <a href="#tasks"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Tasks</a>
-      <a href="#notes"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg>Notes</a>
-      <a href="#links"><svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>Links</a>
-    </nav>
-    <a class="sidebar-backup" href="#backup"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg>Backup</a>
-  </aside>
+  <header class="site-header">
+    <div class="site-bar">
+      <a class="brand" href="#today">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg></span>
+        <span>Daily Dashboard</span>
+      </a>
+      <nav class="navigation" aria-label="Dashboard sections">
+        <a href="#today"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>Today</a>
+        <a href="#tasks"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Tasks</a>
+        <a href="#notes"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg>Notes</a>
+        <a href="#links"><svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>Links</a>
+        <a href="#backup"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg>Backup</a>
+      </nav>
+    </div>
+  </header>
 
   <main class="dashboard" id="main" tabindex="-1">
     <header class="page-header" id="today">
@@ -70,7 +72,7 @@
     </header>
 
     <section class="focus-card" aria-labelledby="focus-title">
-      <div class="focus-art" aria-hidden="true"><span></span></div>
+      <div class="focus-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="focus-content">
         <h2 id="focus-title"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>Today’s focus</h2>
         <label class="sr-only" for="focus-input">Today’s focus</label>
@@ -102,11 +104,11 @@
 
       <section class="card note-card" id="notes" aria-labelledby="notes-title">
         <div class="card-heading">
-          <span class="card-icon tan"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg></span>
+          <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg></span>
           <h2 id="notes-title">Scratchpad</h2>
         </div>
         <label class="sr-only" for="note-input">Scratchpad notes</label>
-        <textarea id="note-input" rows="6" placeholder="Jot down an idea or a reminder…"></textarea>
+        <textarea id="note-input" rows="4" placeholder="Jot down an idea or a reminder…"></textarea>
       </section>
 
       <section class="card" id="links" aria-labelledby="links-title">
@@ -126,11 +128,13 @@
       </section>
 
       <section class="card backup-card" id="backup" aria-labelledby="backup-title">
-        <div class="card-heading">
-          <span class="card-icon tan"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span>
-          <h2 id="backup-title">Backup</h2>
+        <div>
+          <div class="card-heading">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span>
+            <h2 id="backup-title">Backup</h2>
+          </div>
+          <p>Save a copy or bring your dashboard to another browser.</p>
         </div>
-        <p>Save a copy or bring your dashboard to another browser.</p>
         <div class="backup-actions">
           <button id="export-button" class="secondary-button" type="button">Export backup</button>
           <label class="secondary-button import-control" for="import-input">
